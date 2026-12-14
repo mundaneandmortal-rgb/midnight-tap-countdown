@@ -1,0 +1,104 @@
+# Godot 4.x
+.godot/
+.import/
+export_presets.cfg
+*.translation
+
+# Build artifacts
+build/
+*.apk
+*.aab
+*.ipa
+*.exe
+*.app
+*.pck
+*.zip
+
+# IDE/Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Godot specific
+*.uid
+*.import
+*.tmp
+*.log
+*.cache
+
+# Build outputs
+export/
+bin/
+obj/
+*.dll
+*.pdb
+*.mdb
+
+# IDE
+.vs/
+*.sln
+*.csproj.user
+*.suo
+*.user
+*.userprefs
+
+# Secrets
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
+google-services.json
+GoogleService-Info.plist
+firebase-config.json
+*.json.enc
+
+# Gradle
+.gradle/
+gradle/
+gradlew
+gradlew.bat
+local.properties
+*.gradle.kts.d/
+
+# IDE specific
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temp
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Node modules (if any)
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+
+# Backup
+*.bak
+*.backup

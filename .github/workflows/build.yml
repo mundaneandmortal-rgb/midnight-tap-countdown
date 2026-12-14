@@ -1,0 +1,242 @@
+name: Build and Deploy Midnight Tap Countdown
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  GODOT_VERSION: 4.3
+  PROJECT_NAME: midnight-tap-countdown
+  ANDROID_PACKAGE: com.herews.midnighttap
+
+jobs:
+  build:
+    name: Build Android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+      
+      - name: Setup Godot
+        uses: firebelley/godot-export@v6.0.0
+        with:
+          godot_version: ${{ env.GODOT_VERSION }}
+          mono_version: "latest"
+          export_debug: false
+      
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+      
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          api-level: 34
+          ndk-version: r26c
+          cmdline-tools-version: latest
+      
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+      
+      - name: Setup Keystore
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > upload.keystore
+          echo "keystore created"
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      
+      - name: Export Android (Release)
+        uses: firebelley/godot-export@v6.0.0
+        with:
+          godot_version: ${{ env.GODOT_VERSION }}
+          mono_version: "latest"
+          export_debug: false
+          export_path: build/${{ env.PROJECT_NAME }}.aab
+          export_preset: "Android"
+          export_options: |
+            application/config/android_package=${{ env.ANDROID_PACKAGE }}
+            application/config/android_keystore=upload.keystore
+            application/config/android_keystore_password=${{ secrets.KEYSTORE_PASSWORD }}
+            application/config/android_key_alias=${{ secrets.KEY_ALIAS }}
+            application/config/android_key_password=${{ secrets.KEY_PASSWORD }}
+            application/config/android_min_sdk=21
+            application/config/android_target_sdk=34
+            application/config/android_max_sdk=34
+            application/config/android_archs="arm64-v8a,armeabi-v7a,x86_64"
+            application/config/android_is_debug=false
+      
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PROJECT_NAME }}-aab
+          path: build/${{ env.PROJECT_NAME }}.aab
+          retention-days: 30
+      
+      - name: Upload to Play Console Internal Track
+        if: github.ref == 'refs/heads/main'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: ${{ env.ANDROID_PACKAGE }}
+          releaseFiles: build/${{ env.PROJECT_NAME }}.aab
+          track: internal
+          status: draft
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+
+  build-debug:
+    name: Build Debug
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+      
+      - name: Setup Godot
+        uses: firebelley/godot-export@v6.0.0
+        with:
+          godot_version: ${{ env.GODOT_VERSION }}
+          mono_version: "latest"
+          export_debug: true
+      
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+      
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          api-level: 34
+          ndk-version: r26c
+      
+      - name: Export Android (Debug)
+        uses: firebelley/godot-export@v6.0.0
+        with:
+          godot_version: ${{ env.GODOT_VERSION }}
+          mono_version: "latest"
+          export_debug: true
+          export_path: build/${{ env.PROJECT_NAME }}-debug.apk
+          export_preset: "Android"
+          export_options: |
+            application/config/android_package=${{ env.ANDROID_PACKAGE }}
+            application/config/android_min_sdk=21
+            application/config/android_target_sdk=34
+            application/config/android_max_sdk=34
+            application/config/android_archs="arm64-v8a,armeabi-v7a,x86_64"
+            application/config/android_is_debug=true
+      
+      - name: Upload Debug Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PROJECT_NAME }}-debug-apk
+          path: build/${{ env.PROJECT_NAME }}-debug.apk
+          retention-days: 7
+
+  lint:
+    name: Code Quality
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      
+      - name: Restore dependencies
+        run: dotnet restore
+        working-directory: ./Scripts
+      
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
+        working-directory: ./Scripts
+      
+      - name: Analyze
+        run: dotnet format --verify-no-changes --verbosity detailed
+        working-directory: ./Scripts
+
+  test:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      
+      - name: Restore dependencies
+        run: dotnet restore
+        working-directory: ./Tests
+      
+      - name: Run tests
+        run: dotnet test --no-restore --configuration Release --logger "trx;LogFileName=test_results.trx"
+        working-directory: ./Tests
+      
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: Tests/**/*.trx
+
+  notify:
+    name: Notify
+    runs-on: ubuntu-latest
+    needs: [build, lint, test]
+    if: always()
+    
+    steps:
+      - name: Determine status
+        id: status
+        run: |
+          if [[ "${{ needs.build.result }}" == "success" && "${{ needs.lint.result }}" == "success" && "${{ needs.test.result }}" == "success" ]]; then
+            echo "status=success" >> $GITHUB_OUTPUT
+          else
+            echo "status=failure" >> $GITHUB_OUTPUT
+          fi
+      
+      - name: Notify Discord
+        if: env.DISCORD_WEBHOOK != ''
+        run: |
+          if [[ "${{ steps.status.outputs.status }}" == "success" ]]; then
+            curl -X POST "${{ env.DISCORD_WEBHOOK }}" \
+              -H "Content-Type: application/json" \
+              -d '{"content": "✅ **Build Success** - Midnight Tap Countdown build completed successfully!"}'
+          else
+            curl -X POST "${{ env.DISCORD_WEBHOOK }}" \
+              -H "Content-Type: application/json" \
+              -d '{"content": "❌ **Build Failed** - Check GitHub Actions for details."}'
+          fi
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}

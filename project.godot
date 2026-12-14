@@ -1,0 +1,343 @@
+[application]
+
+config/name="Midnight Tap Countdown"
+config/icon="res://Assets/icon.svg"
+config/macos_native_icon=""
+config/ios_native_icon=""
+config/windows_native_icon="res://Assets/icon.svg"
+config/android_native_icon="res://Assets/icon.svg"
+config/web_native_icon="res://Assets/icon.svg"
+run/main_scene="res://Scenes/MainMenu.tscn"
+config/features=PackStringArray("PCK", "Android", "iOS", "Web")
+config/icon_svg_override=""
+config/name_localized=""
+config/description=""
+config/default_gui_theme=""
+config/default_font_fallbacks=PackStringArray()
+config/default_font_fallbacks_sizes=PackInt32Array()
+config/default_font_fallbacks_languages=PackStringArray()
+config/default_font_fallbacks_scripts=PackStringArray()
+
+[rendering]
+
+rendering_method="mobile"
+rendering_quality/filters/anisotropic_filter_level=0
+rendering_quality/filters/texture_repeat="mirror"
+rendering_environment/defaults/default_canvas_item_texture_filter="nearest"
+rendering_environment/defaults/default_canvas_item_texture_repeat="disabled"
+rendering_environment/defaults/default_canvas_item_texture_mipmaps=false
+rendering_environment/defaults/default_3d_scaling_3d_mode="disabled"
+rendering_environment/defaults/default_3d_scaling_3d_fsr_sharpness=0.0
+rendering_environment/defaults/default_canvas_item_texture_filter_override="disabled"
+rendering_limits/time/time_step=0.01666666753590107
+rendering_limits/time/max_time_step=0.1
+rendering_limits/rendering/max_elements_per_frame=8000
+rendering_limits/rendering/max_draw_calls=12000
+rendering_limits/rendering/max_texture_size=16384
+rendering_limits/rendering/max_viewport_size=16384
+rendering_limits/rendering/max_renderable_elements=1000000
+rendering_limits/rendering/max_renderable_lights=8
+rendering_limits/rendering/max_renderable_reflection_probes=64
+rendering_limits/rendering/max_renderable_gi_probes=64
+rendering_limits/rendering/max_renderable_decal_atlas_size=1024
+rendering_limits/rendering/max_renderable_decal_atlas_count=64
+rendering_limits/rendering/max_renderable_lightmap_size=4096
+rendering_limits/rendering/max_renderable_lightmap_count=256
+rendering_limits/rendering/max_renderable_reflection_atlas_size=1024
+rendering_limits/rendering/max_renderable_reflection_atlas_count=16
+rendering_limits/rendering/max_renderable_gi_atlas_size=1024
+rendering_limits/rendering/max_renderable_gi_atlas_count=16
+
+[physics]
+
+physics/common/physics_ticks_per_second=60
+physics/common/solver_iterations=8
+physics/2d/default_gravity=980
+physics/2d/cell_size=128
+physics/3d/cell_size=256
+
+[input]
+
+ui_accept={
+"deadzone": 0.5,
+"events": [{"type": 2, "keycode": 16777221, "physical_keycode": 0}, {"type": 7, "button_index": 0}]
+}
+ui_cancel={
+"deadzone": 0.5,
+"events": [{"type": 2, "keycode": 16777217, "physical_keycode": 0}]
+}
+ui_up={
+"deadzone": 0.5,
+"events": [{"type": 2, "keycode": 16777234, "physical_keycode": 0}]
+}
+ui_down={
+"deadzone": 0.5,
+"events": [{"type": 2, "keycode": 16777236, "physical_keycode": 0}]
+}
+ui_left={
+"deadzone": 0.5,
+"events": [{"type": 2, "keycode": 16777235, "physical_keycode": 0}]
+}
+ui_right={
+"deadzone": 0.5,
+"events": [{"type": 2, "keycode": 16777237, "physical_keycode": 0}]
+}
+ui_focus_next={
+"deadzone": 0.5,
+"events": [{"type": 2, "keycode": 16777218, "physical_keycode": 0}]
+}
+ui_focus_prev={
+"deadzone": 0.5,
+"events": [{"type": 2, "keycode": 16777219, "physical_keycode": 0}]
+}
+ui_page_up={
+"deadzone": 0.5,
+"events": []
+}
+ui_page_down={
+"deadzone": 0.5,
+"events": []
+}
+ui_home={
+"deadzone": 0.5,
+"events": []
+}
+ui_end={
+"deadzone": 0.5,
+"events": []
+}
+ui_text_clear={
+"deadzone": 0.5,
+"events": [{"type": 2, "keycode": 16777223, "physical_keycode": 0}]
+}
+ui_select={
+"deadzone": 0.5,
+"events": [{"type": 2, "keycode": 16777221, "physical_keycode": 0}, {"type": 7, "button_index": 0}]
+}
+ui_context_menu={
+"deadzone": 0.5,
+"events": [{"type": 7, "button_index": 1}]
+}
+tap_input={
+"deadzone": 0.5,
+"events": [{"type": 7, "button_index": 0}]
+}
+
+[autoload]
+
+GameManager="*res://Autoloads/GameManager.cs"
+AudioManager="*res://Autoloads/AudioManager.cs"
+CalibrationManager="*res://Autoloads/CalibrationManager.cs"
+FirebaseManager="*res://Autoloads/FirebaseManager.cs"
+DailyChallengeManager="*res://Autoloads/DailyChallengeManager.cs"
+LeaderboardManager="*res://Autoloads/LeaderboardManager.cs"
+IAPManager="*res://Autoloads/IAPManager.cs"
+AdManager="*res://Autoloads/AdManager.cs"
+
+[display]
+
+window/size/viewport_width=1080
+window/size/viewport_height=1920
+window/size/test_width=450
+window/size/test_height=800
+window/size/resizable=true
+window/size/force_integer_scaling=false
+window/size/force_aspect_ratio=false
+window/handheld/orientation="portrait"
+window/per_pixel_transparency/allowed=false
+window/vsync/vsync_mode=1
+window/vsync/via_compositor=false
+window/vr/mode=0
+
+[gui]
+
+theme/default_font_fallbacks=[]
+theme/default_font_fallbacks_sizes=[]
+theme/default_font_fallbacks_languages=[]
+theme/default_font_fallbacks_scripts=[]
+theme/default_font_size=24
+
+[editor]
+
+interface/scale=1.0
+theme/theme="default"
+filesystem/file_dialog/hidden_directories=[]
+filesystem/file_dialog/hidden_files=[]
+
+[application]
+
+config/name="Midnight Tap Countdown"
+config/icon="res://Assets/icon.svg"
+config/macos_native_icon=""
+config/ios_native_icon=""
+config/windows_native_icon="res://Assets/icon.svg"
+config/android_native_icon="res://Assets/icon.svg"
+config/web_native_icon="res://Assets/icon.svg"
+run/main_scene="res://Scenes/MainMenu.tscn"
+config/features=PackStringArray("PCK", "Android", "iOS", "Web")
+config/icon_svg_override=""
+config/name_localized=""
+config/description=""
+config/default_gui_theme=""
+config/default_font_fallbacks=PackStringArray()
+config/default_font_fallbacks_sizes=PackInt32Array()
+config/default_font_fallbacks_languages=PackStringArray()
+config/default_font_fallbacks_scripts=PackStringArray()
+
+[rendering]
+
+rendering_method="mobile"
+rendering_quality/filters/anisotropic_filter_level=0
+rendering_quality/filters/texture_repeat="mirror"
+rendering_environment/defaults/default_canvas_item_texture_filter="nearest"
+rendering_environment/defaults/default_canvas_item_texture_repeat="disabled"
+rendering_environment/defaults/default_canvas_item_texture_mipmaps=false
+rendering_environment/defaults/default_3d_scaling_3d_mode="disabled"
+rendering_environment/defaults/default_3d_scaling_3d_fsr_sharpness=0.0
+rendering_environment/defaults/default_canvas_item_texture_filter_override="disabled"
+rendering_limits/time/time_step=0.01666666753590107
+rendering_limits/time/max_time_step=0.1
+rendering_limits/rendering/max_elements_per_frame=8000
+rendering_limits/rendering/max_draw_calls=12000
+rendering_limits/rendering/max_texture_size=16384
+rendering_limits/rendering/max_viewport_size=16384
+rendering_limits/rendering/max_renderable_elements=1000000
+rendering_limits/rendering/max_renderable_lights=8
+rendering_limits/rendering/max_renderable_reflection_probes=64
+rendering_limits/rendering/max_renderable_gi_probes=64
+rendering_limits/rendering/max_renderable_decal_atlas_size=1024
+rendering_limits/rendering/max_renderable_decal_atlas_count=64
+rendering_limits/rendering/max_renderable_lightmap_size=4096
+rendering_limits/rendering/max_renderable_lightmap_count=256
+rendering_limits/rendering/max_renderable_reflection_atlas_size=1024
+rendering_limits/rendering/max_renderable_reflection_atlas_count=16
+rendering_limits/rendering/max_renderable_gi_atlas_size=1024
+rendering_limits/rendering/max_renderable_gi_atlas_count=16
+rendering_limits/rendering/max_renderable_decal_atlas_size=1024
+rendering_limits/rendering/max_renderable_decal_atlas_count=64
+rendering_limits/rendering/max_renderable_lightmap_size=4096
+rendering_limits/rendering/max_renderable_lightmap_count=256
+rendering_limits/rendering/max_renderable_reflection_atlas_size=1024
+rendering_limits/rendering/max_renderable_reflection_atlas_count=16
+rendering_limits/rendering/max_renderable_gi_atlas_size=1024
+rendering_limits/rendering/max_renderable_gi_atlas_count=16
+rendering_limits/rendering/max_renderable_decal_atlas_size=1024
+rendering_limits/rendering/max_renderable_decal_atlas_count=64
+rendering_limits/rendering/max_renderable_lightmap_size=4096
+rendering_limits/rendering/max_renderable_lightmap_count=256
+
+[physics]
+
+physics/common/physics_ticks_per_second=60
+physics/common/solver_iterations=8
+physics/2d/default_gravity=980
+physics/2d/cell_size=128
+physics/3d/cell_size=256
+
+[input]
+
+ui_accept={
+"deadzone": 0.5,
+"events": [{"type": 2, "keycode": 16777221, "physical_keycode": 0}, {"type": 7, "button_index": 0}]
+}
+ui_cancel={
+"deadzone": 0.5,
+"events": [{"type": 2, "keycode": 16777217, "physical_keycode": 0}]
+}
+ui_up={
+"deadzone": 0.5,
+"events": [{"type": 2, "keycode": 16777234, "physical_keycode": 0}]
+}
+ui_down={
+"deadzone": 0.5,
+"events": [{"type": 2, "keycode": 16777236, "physical_keycode": 0}]
+}
+ui_left={
+"deadzone": 0.5,
+"events": [{"type": 2, "keycode": 16777235, "physical_keycode": 0}]
+}
+ui_right={
+"deadzone": 0.5,
+"events": [{"type": 2, "keycode": 16777237, "physical_keycode": 0}]
+}
+ui_focus_next={
+"deadzone": 0.5,
+"events": [{"type": 2, "keycode": 16777218, "physical_keycode": 0}]
+}
+ui_focus_prev={
+"deadzone": 0.5,
+"events": [{"type": 2, "keycode": 16777219, "physical_keycode": 0}]
+}
+ui_page_up={
+"deadzone": 0.5,
+"events": []
+}
+ui_page_down={
+"deadzone": 0.5,
+"events": []
+}
+ui_home={
+"deadzone": 0.5,
+"events": []
+}
+ui_end={
+"deadzone": 0.5,
+"events": []
+}
+ui_text_clear={
+"deadzone": 0.5,
+"events": [{"type": 2, "keycode": 16777223, "physical_keycode": 0}]
+}
+ui_select={
+"deadzone": 0.5,
+"events": [{"type": 2, "keycode": 16777221, "physical_keycode": 0}, {"type": 7, "button_index": 0}]
+}
+ui_context_menu={
+"deadzone": 0.5,
+"events": [{"type": 7, "button_index": 1}]
+}
+tap_input={
+"deadzone": 0.5,
+"events": [{"type": 7, "button_index": 0}]
+}
+
+[autoload]
+
+GameManager="*res://Autoloads/GameManager.cs"
+AudioManager="*res://Autoloads/AudioManager.cs"
+CalibrationManager="*res://Autoloads/CalibrationManager.cs"
+FirebaseManager="*res://Autoloads/FirebaseManager.cs"
+DailyChallengeManager="*res://Autoloads/DailyChallengeManager.cs"
+LeaderboardManager="*res://Autoloads/LeaderboardManager.cs"
+IAPManager="*res://Autoloads/IAPManager.cs"
+AdManager="*res://Autoloads/AdManager.cs"
+
+[display]
+
+window/size/viewport_width=1080
+window/size/viewport_height=1920
+window/size/test_width=450
+window/size/test_height=800
+window/size/resizable=true
+window/size/force_integer_scaling=false
+window/size/force_aspect_ratio=false
+window/handheld/orientation="portrait"
+window/per_pixel_transparency/allowed=false
+window/vsync/vsync_mode=1
+window/vsync/via_compositor=false
+window/vr/mode=0
+
+[gui]
+
+theme/default_font_fallbacks=[]
+theme/default_font_fallbacks_sizes=[]
+theme/default_font_fallbacks_languages=[]
+theme/default_font_fallbacks_scripts=[]
+theme/default_font_size=24
+
+[editor]
+
+interface/scale=1.0
+theme/theme="default"
+filesystem/file_dialog/hidden_directories=[]
+filesystem/file_dialog/hidden_files=[]
